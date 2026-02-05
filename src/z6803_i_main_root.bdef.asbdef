@@ -1,0 +1,54 @@
+unmanaged implementation in class zbp_6803_i_main_root unique;
+strict ( 2 );
+
+define behavior for z6803_I_MAIN_ROOT alias Header
+late numbering
+lock master
+authorization master ( global )
+//authorization master ( instance )
+etag master changed_at
+{
+  create ( authorization : global );
+  // field ( mandatory : create ) Guid;
+  field ( readonly : update ) Guid;
+  //  create;
+  update;
+  delete;
+  association _Items { create; }
+
+  mapping for z6803_main control z6803_main_headx
+    {
+      Guid    = guid;
+      Name    = name;
+      Info    = info;
+      Am      = am;
+      Erlaubt = erlaubt;
+      Dummy   = dummy;
+    }
+
+}
+
+define behavior for z6803_I_ITEM alias Item
+late numbering
+lock dependent by _main
+authorization dependent by _main
+//etag master changed_at
+{
+
+  update;
+  delete;
+  field ( readonly : update ) ItemGuid;
+  field ( readonly : update ) MainGuid;
+  association _main;
+
+  mapping for z6803_item
+    {
+      ItemGuid    = item_guid;
+      MainGuid    = guid;
+      Bezeichnung = bezeichnung;
+      Grund       = grund;
+      Am          = am;
+      Erlaubt     = erlaubt;
+    }
+
+}

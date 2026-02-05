@@ -1,0 +1,63 @@
+@Metadata.layer: #CORE
+
+@UI: {
+   headerInfo: {
+     typeName: 'RAP Demo Impl.',
+     typeNamePlural: 'Viele Demos',
+     title:          { value: 'Name'},
+     description:    { value: 'NAme' }
+               }
+     }
+
+annotate view Z6803_C_MAIN_ROOT with
+{
+  @UI.facet: [ { id:            'Main',
+                     purpose:       #STANDARD,
+                     type:          #IDENTIFICATION_REFERENCE,
+                     label:         'main',
+                     position:      10 }
+                  ,
+                  { id:            'Item',
+                     purpose:       #STANDARD,
+                     type:          #LINEITEM_REFERENCE,
+                     targetElement: '_Items',
+                     label:         'Items',
+                     position:      20 }
+
+                ]
+@UI:{ 
+       identification: [ { position: 10, importance: #HIGH } ],
+       selectionField: [ { position: 5  }]
+     }
+  Guid;
+  @UI: {
+       identification: [ { position: 20, importance: #HIGH } ],
+       selectionField: [ { position: 10  }]
+     }
+  Name;
+  @UI: {
+       identification: [ { position: 30, importance: #HIGH } ],
+       selectionField: [ { position: 20  }]
+     }
+  Info;
+  @UI: {
+       identification: [ { position: 40, importance: #HIGH } ],
+       selectionField: [ { position: 30  }]
+     }
+  Am;
+  @UI: {
+       identification: [ { position: 50, importance: #HIGH } ],
+       selectionField: [ { position: 40  }]
+     }
+  Erlaubt;
+  @UI: {
+       identification: [ { position: 60, importance: #HIGH } ],
+       selectionField: [ { position: 50  }]
+     }
+  Dummy;
+  @UI.hidden: true
+  changed_at;
+
+  /* Associations */
+  //    _Items;
+}

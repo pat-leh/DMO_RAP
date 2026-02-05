@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+
+@UI: {
+   headerInfo: {
+     typeName: 'RAP Demo Impl. Items',
+     typeNamePlural: 'Viele Demo Items',
+     title:          { value: 'Bezeichnung'},
+     description:    { value: 'Bezeichnung' }
+               }
+     }
+
+annotate view Z6803_C_ITEM with
+{
+  @UI.facet: [ { id:            'Item',
+                     purpose:       #STANDARD,
+                     type:          #IDENTIFICATION_REFERENCE,
+                     label:         'Item',
+                     position:      10 }
+                   ]
+  @UI.hidden: true
+  ItemGuid;
+  @UI.hidden: true
+  MainGuid;
+  @UI: {
+     identification: [ { position: 20, importance: #HIGH } ],
+     selectionField: [ { position: 10  }]
+   }
+  Bezeichnung;
+  @UI: {
+     identification: [ { position: 30, importance: #HIGH } ],
+     selectionField: [ { position: 20  }]
+   }
+  Grund;
+  @UI: {
+     identification: [ { position: 40, importance: #HIGH } ],
+     selectionField: [ { position: 30  }]
+   }
+  Am;
+  @UI: {
+     identification: [ { position: 50, importance: #HIGH } ],
+     selectionField: [ { position: 40  }]
+   }
+  Erlaubt;
+
+
+}

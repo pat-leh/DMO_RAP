@@ -1,0 +1,19 @@
+projection;
+strict ( 2 ); //Uncomment this line in order to enable strict mode 2. The strict mode has two variants (strict(1), strict(2)) and is prerequisite to be future proof regarding syntax and to be able to release your BO.
+
+define behavior for Z6803_C_MAIN_ROOT alias Header
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _Items { create; }
+}
+
+define behavior for Z6803_C_ITEM alias Item
+{
+  use update;
+  use delete;
+
+  use association _main;
+}

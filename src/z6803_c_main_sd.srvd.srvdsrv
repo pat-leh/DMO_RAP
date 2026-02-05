@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service DEfiniton'
+define service Z6803_C_MAIN_SD {
+  expose Z6803_C_MAIN_ROOT;
+  expose Z6803_C_ITEM;
+}
